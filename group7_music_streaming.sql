@@ -726,7 +726,6 @@ JOIN Listener_T l ON l.Account_ID = sp.Listener_ID
 GROUP BY l.Subscription_Type
 ORDER BY Total_Revenue DESC;
 
-
 -- Query 7: What are the top 10 tracks by valid streams?
 SELECT t.Title            AS Track_Title,
        ar.Stage_Name      AS Artist,
@@ -740,7 +739,6 @@ WHERE s.Seconds_Played >= 30
 GROUP BY t.Title, ar.Stage_Name
 ORDER BY Valid_Streams DESC, Minutes_Played DESC
 FETCH FIRST 10 ROWS ONLY;
-
 
 -- Query 8: Which genres get the most listening?
 -- An album with two genres counts under both.
