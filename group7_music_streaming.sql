@@ -854,53 +854,53 @@ JOIN Account_T a ON a.Account_ID = l.Account_ID;
 -- User    = Listener_Role and Artist_Role (the two kinds of platform users)
 -- --------------------------------------------------------------------------
 
-CREATE ROLE Admin_Role;
-CREATE ROLE Analyst_Role;
-CREATE ROLE Listener_Role;
-CREATE ROLE Artist_Role;
+-- CREATE ROLE Admin_Role;
+-- CREATE ROLE Analyst_Role;
+-- CREATE ROLE Listener_Role;
+-- CREATE ROLE Artist_Role;
 
-Admin: manages accounts, verifies artists, approves payouts
-GRANT SELECT, INSERT, UPDATE, DELETE ON Account_T TO Admin_Role;
-GRANT SELECT, INSERT, UPDATE, DELETE ON Listener_T TO Admin_Role;
-GRANT SELECT, INSERT, DELETE ON Artist_T TO Admin_Role;
-GRANT UPDATE (Verified_Status) ON Artist_T TO Admin_Role;
-GRANT SELECT, INSERT, UPDATE ON Artist_Payout_T TO Admin_Role;
-GRANT SELECT ON Subscription_Payment_T TO Admin_Role;
-GRANT SELECT ON Stream_History_T TO Admin_Role;
-GRANT SELECT, INSERT, UPDATE, DELETE ON Genre_T TO Admin_Role;
+-- Admin: manages accounts, verifies artists, approves payouts
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON Account_T TO Admin_Role;
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON Listener_T TO Admin_Role;
+-- GRANT SELECT, INSERT, DELETE ON Artist_T TO Admin_Role;
+-- GRANT UPDATE (Verified_Status) ON Artist_T TO Admin_Role;
+-- GRANT SELECT, INSERT, UPDATE ON Artist_Payout_T TO Admin_Role;
+-- GRANT SELECT ON Subscription_Payment_T TO Admin_Role;
+-- GRANT SELECT ON Stream_History_T TO Admin_Role;
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON Genre_T TO Admin_Role;
 
-Analyst: read only, and no access to names or emails in Account_T
-GRANT SELECT ON Listener_Analytics_V TO Analyst_Role;
-GRANT SELECT ON Artist_Public_V TO Analyst_Role;
-GRANT SELECT ON Artist_Stream_Count_V TO Analyst_Role;
-GRANT SELECT ON Album_T TO Analyst_Role;
-GRANT SELECT ON Album_Genre_T TO Analyst_Role;
-GRANT SELECT ON Genre_T TO Analyst_Role;
-GRANT SELECT ON Track_T TO Analyst_Role;
-GRANT SELECT ON Stream_History_T TO Analyst_Role;
-GRANT SELECT ON Artist_Payout_T TO Analyst_Role;
-GRANT SELECT ON Subscription_Payment_T TO Analyst_Role;
+-- Analyst: read only, and no access to names or emails in Account_T
+-- GRANT SELECT ON Listener_Analytics_V TO Analyst_Role;
+-- GRANT SELECT ON Artist_Public_V TO Analyst_Role;
+-- GRANT SELECT ON Artist_Stream_Count_V TO Analyst_Role;
+-- GRANT SELECT ON Album_T TO Analyst_Role;
+-- GRANT SELECT ON Album_Genre_T TO Analyst_Role;
+-- GRANT SELECT ON Genre_T TO Analyst_Role;
+-- GRANT SELECT ON Track_T TO Analyst_Role;
+-- GRANT SELECT ON Stream_History_T TO Analyst_Role;
+-- GRANT SELECT ON Artist_Payout_T TO Analyst_Role;
+-- GRANT SELECT ON Subscription_Payment_T TO Analyst_Role;
 
-User (Listener): browse music, manage own playlists and follows, stream
-GRANT SELECT ON Album_T TO Listener_Role;
-GRANT SELECT ON Album_Genre_T TO Listener_Role;
-GRANT SELECT ON Genre_T TO Listener_Role;
-GRANT SELECT ON Track_T TO Listener_Role;
-GRANT SELECT ON Artist_Public_V TO Listener_Role;
-GRANT SELECT, INSERT, UPDATE, DELETE ON Playlist_T TO Listener_Role;
-GRANT SELECT, INSERT, UPDATE, DELETE ON Playlist_Track_T TO Listener_Role;
-GRANT SELECT, INSERT, DELETE ON Artist_Follower_T TO Listener_Role;
-GRANT SELECT, INSERT ON Stream_History_T TO Listener_Role;
-GRANT SELECT, INSERT ON Subscription_Payment_T TO Listener_Role;
+-- User (Listener): browse music, manage own playlists and follows, stream
+-- GRANT SELECT ON Album_T TO Listener_Role;
+-- GRANT SELECT ON Album_Genre_T TO Listener_Role;
+-- GRANT SELECT ON Genre_T TO Listener_Role;
+-- GRANT SELECT ON Track_T TO Listener_Role;
+-- GRANT SELECT ON Artist_Public_V TO Listener_Role;
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON Playlist_T TO Listener_Role;
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON Playlist_Track_T TO Listener_Role;
+-- GRANT SELECT, INSERT, DELETE ON Artist_Follower_T TO Listener_Role;
+-- GRANT SELECT, INSERT ON Stream_History_T TO Listener_Role;
+-- GRANT SELECT, INSERT ON Subscription_Payment_T TO Listener_Role;
 
-User (Artist): manage own albums and tracks, edit bio, see payouts
-GRANT SELECT, INSERT, UPDATE, DELETE ON Album_T TO Artist_Role;
-GRANT SELECT, INSERT, DELETE ON Album_Genre_T TO Artist_Role;
-GRANT SELECT ON Genre_T TO Artist_Role;
-GRANT SELECT, INSERT, UPDATE, DELETE ON Track_T TO Artist_Role;
-GRANT UPDATE (Bio) ON Artist_T TO Artist_Role;
-GRANT SELECT ON Artist_Payout_T TO Artist_Role;
-GRANT SELECT ON Artist_Stream_Count_V TO Artist_Role;
+-- User (Artist): manage own albums and tracks, edit bio, see payouts
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON Album_T TO Artist_Role;
+-- GRANT SELECT, INSERT, DELETE ON Album_Genre_T TO Artist_Role;
+-- GRANT SELECT ON Genre_T TO Artist_Role;
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON Track_T TO Artist_Role;
+-- GRANT UPDATE (Bio) ON Artist_T TO Artist_Role;
+-- GRANT SELECT ON Artist_Payout_T TO Artist_Role;
+-- GRANT SELECT ON Artist_Stream_Count_V TO Artist_Role;
 
 
 -- ==========================================================================
